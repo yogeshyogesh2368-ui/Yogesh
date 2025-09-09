@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yogesh Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f5f7fa;
+      color: #2b2525;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+      text-align: center;
+      padding: 3rem 1rem 5rem;
+      position: relative;
+    }
+    .profile-picture {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #fff;
+  position: relative;
+  margin-top: -80px;
+  margin-bottom: 1rem;
+}
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: white;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .tabs button {
+      padding: 0.8rem 1.5rem;
+      background: #ffffff;
+      border: 2px solid #2a5298;
+      border-radius: 8px;
+      margin: 0.5rem;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 500;
+      color: #e00850;
+      transition: all 0.3s ease;
+    }
+    .tabs button:hover,
+    .tabs button.active {
+      background: #b31490;
+      color: #fff;
+      border-color: #a11640;
+    }
+    section {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      padding: 2rem;
+      margin-top: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+      display: none;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.5s ease;
+    }
+    section.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    h2 {
+      color: #2a5298;
+      margin-bottom: 1rem;
+    }
+    ul li {
+      margin-bottom: 0.5rem;
+    }
+    .download-button {
+      display: inline-block;
+      background: #b4529f;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      text-decoration: none;
+      margin-top: 1rem;
+    }
+    .download-button:hover {
+      background: #1e3c72;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background: #63035e;
+      color: white;
+      margin-top: 3rem;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      width: 300px;
+      text-align: center;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    .modal-content input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 16px;
+      border-radius: 6px;
+    }
+    .modal-content button {
+      background: #2a5298;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin-top: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .modal-content .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @media (max-width: 600px) {
+      .tabs button {
+        flex: 1 0 100%;
+        padding: 0.75rem;
+        font-size: 15px;
+      }
+      .profile-picture {
+        position: static;
+        margin-bottom: 1rem;
+      }
+      header {
+        padding-bottom: 2rem;
+      }
+    }
+    .dark-mode {
+      background-color: #121212;
+      color: #f5f5f5;
+    }
+    .dark-mode section {
+      background-color: #1e1e1e;
+      color: #f5f5f5;
+    }
+    .dark-mode header {
+      background: linear-gradient(135deg, #000000, #2a2a2a);
+    }
+    .dark-mode .tabs button {
+      background-color: #e90e0e;
+      color: #f5f5f5;
+      border-color: #c91414;
+    }
+    .dark-mode .tabs button.active,
+    .dark-mode .tabs button:hover {
+      background-color: #e70c0c;
+      color: #fff;
+    }
+    .dark-toggle {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: #fff;
+      border: none;
+      padding: 0.5rem 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 5px;
+      color: #b5db0d;
+    }
+  </style>
+
+
+<header style="display: flex; flex-direction: row; align-items: center; justify-content: space-between; padding: 2rem">
+  <button class="dark-toggle" onclick="toggleDarkMode()">Toggle Dark Mode</button>
+  <img src="data:image/png;base64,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" alt="Profile Picture" class="profile-picture" id="profileImage" style="margin: 0 1rem 0 0; align-self: flex-start;">
+  <div style="text-align: left;">
+    <h1>Mr.Yogesh</h1>
+    
+  </div>
+  <p>Information technology  | computer metworks</p>
+  <input type="file" id="fileInput" accept="image/*" style="display:none">
+  <button onclick="showModal()">Change Profile</button>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="about">About</button>
+  <button class="tab-btn" data-tab="certificates">Certificates</button>
+  <button class="tab-btn" data-tab="experience">Experience</button>
+  <button class="tab-btn" data-tab="education">Education</button>
+  <button class="tab-btn" data-tab="skills">Skills</button>
+  <button class="tab-btn" data-tab="projects">Projects</button>
+  <button class="tab-btn" data-tab="resume">Resume</button>
+  <button class="tab-btn" data-tab="contact">Contact</button>
+</div>
+
+<section id="about" class="active">
+  <h2>About Me</h2>
+  <p>Iam a Student in SNMV CAS experience and will educator who impact knowledge,skills and values to students,shaping their academic and personal developement. </p>
+</section>
+
+<section id="education" class="">
+  <h2>Education</h2>
+  <p>SNMV CAS – Information technology</p>
+</section>
+
+<section id="skills" class="">
+  <h2>Skills</h2>
+  <ul>
+    <li>Computer Networks</li>
+    <li>Internet of Things</li>
+    <li>Java</li>
+    <li>C++</li>
+    <li>Dotnet</li>
+  </ul>
+</section>
+
+<section id="projects" class="">
+  <h2>Projects</h2>
+  <ul>
+    <li><a href="file:///D:/NM%20YOGESH.html#">Web-Based Development</a></li>
+    <li><a href="https://github.com/techtrainer20/blockchain.git" target="_blank">networks </a></li>
+   
+  </ul>
+</section>
+
+<section id="resume" class="">
+  <h2>Resume</h2>
+  <a href="Yogesh resume.jpg" target="_blank" class="download-button">Download CV</a>
+</section>
+
+<section id="contact" class="">
+  <h2>Contact</h2>
+  <p>Email: <a href="mailto:yogesh@example.com"></a>yogeshyogesh2368@gmail.com</p>
+  <p>Phone: +91-9360543783</p>
+  <p>Location: Chennai, India</p>
+  <div style="margin-top: 1rem;">
+    <a href="https://linkedin.com/in/Yogesh" target="_blank">LinkedIn</a> |
+    <a href="https://github.com/Yogesh" target="_blank">GitHub</a> |
+    <a href="https://instagram.com/Yogesh" target="_blank">Instagram</a>
+  </div>
+</section>
+
+<section id="certificates" class="">
+  <h2>Certificates</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;">
+    <div style="text-align: center;">
+      <a href="https://skills.yourlearning.ibm.com/activity/MDL-264" target="_blank">
+        <img src="WhatsApp Image 2025-09-09 at 09.47.49_b2ad13d3.jpg" style="max-width: 200px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+        <img src="Yogesh certificate1.jpg" style="max-width: 200px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+
+      </a>
+      <p>web development– </p>
+    </div>
+    
+    </div>
+  
+</section>
+<section id="experience" class="">
+  <h2>Experience</h2>
+  <ul>
+    <li><b>mobile computing </b> – SNMV CAS <br></li>
+    <li><b>computer Networks</b> – KPR CAS </li>
+  </ul>
+</section>
+
+<footer>
+  <p>© 2025 Yogesh All rights reserved.</p>
+</footer>
+
+<div class="modal" id="passwordModal" style="display: none;">
+  <div class="modal-content">
+    <h3>Enter Password</h3>
+    <input type="password" id="passwordInput" placeholder="Password">
+    <div class="error" id="errorMsg"></div>
+    <button onclick="checkPassword()">Submit</button>
+  </div>
+</div>
+
+<script>
+  const fileInput = document.getElementById('fileInput');
+  const profileImage = document.getElementById('profileImage');
+  const modal = document.getElementById('passwordModal');
+  const passwordInput = document.getElementById('passwordInput');
+  const errorMsg = document.getElementById('errorMsg');
+  const correctPassword = "2368";
+
+  const savedImage = localStorage.getItem("profileImage");
+  if (savedImage) {
+    profileImage.src = savedImage;
+  }
+
+  function showModal() {
+    modal.style.display = 'flex';
+    passwordInput.value = '';
+    errorMsg.textContent = '';
+    passwordInput.focus();
+  }
+
+  function checkPassword() {
+    if (passwordInput.value === correctPassword) {
+      modal.style.display = 'none';
+      fileInput.click();
+    } else {
+      errorMsg.textContent = "Incorrect password!";
+    }
+  }
+
+  fileInput.addEventListener('change', function () {
+    const file = this.files[0];
+    if (file && file.type.startsWith('image/')) {
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        profileImage.src = e.target.result;
+        localStorage.setItem("profileImage", e.target.result);
+      };
+      reader.readAsDataURL(file);
+    } else {
+      alert("Please select a valid image file.");
+    }
+  });
+
+  window.onclick = function(e) {
+    if (e.target === modal) modal.style.display = "none";
+  };
+
+  const tabButtons = document.querySelectorAll('.tab-btn');
+  const tabSections = document.querySelectorAll('section');
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelector('.tab-btn.active').classList.remove('active');
+      btn.classList.add('active');
+      tabSections.forEach(section => section.classList.remove('active'));
+      document.getElementById(btn.getAttribute('data-tab')).classList.add('active');
+    });
+  });
+
+  function toggleDarkMode() {
+    document.body.classList.toggle('dark-mode');
+  }
+</script>
+
+</body></html>
